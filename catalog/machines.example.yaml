@@ -1,0 +1,42 @@
+# 配布台帳：マシン × エージェント × 配置先（雛形）
+#
+# 使い方：
+#   1. このファイルを catalog/machines.yaml にコピーする
+#   2. マシン名・エージェント名・配置先を自分の環境に合わせて書き換える
+#   3. machines.yaml 本体は個人の環境情報なので、公開リポジトリでは
+#      .gitignore 済み（この example だけを共有する想定）
+#
+# sync.py はこのファイルと各スキルの frontmatter（targets / machines /
+# scope）を突き合わせて配布判定します。
+version: 1
+machines:
+  my-vm:
+    description: 作業用VM（Linux）
+    ssh: null # 同一マシン上で同期・検査を実行する場合は null
+    os: linux
+    home_clone: ~/repos/agent-skill-home
+    agents:
+      my-agent:
+        skills_dir: ~/.my-agent/skills
+        mode: symlink
+        status: switched
+  my-windows:
+    description: 自宅のWindowsマシン
+    ssh: null # 同期・検査はこのWindows上で実行する
+    os: windows
+    home_clone: ~/repos/agent-skill-home
+    agents:
+      my-agent:
+        skills_dir: ~/.my-agent/skills
+        mode: junction # 管理者権限・開発者モード不要のディレクトリリンク
+        status: switched
+  my-mac:
+    description: 普段使うMac
+    ssh: my-mac-host # ~/.ssh/config のホスト別名。リモート検査のみ（--apply はローカルのみ）
+    os: macos
+    home_clone: ~/repos/agent-skill-home
+    agents:
+      my-agent:
+        skills_dir: ~/.my-agent/skills
+        mode: symlink
+        status: switched

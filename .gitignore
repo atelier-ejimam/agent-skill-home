@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+
+# 配布台帳の実体とレポートは個人の環境情報を含むためコミットしない
+# （雛形は catalog/machines.example.yaml を参照）
+catalog/machines.yaml
+catalog/sync-report-*.md

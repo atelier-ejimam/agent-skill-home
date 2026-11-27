@@ -1,0 +1,20 @@
+name: example-skill
+title: Example Skill
+description: このスキルが何をするか、いつ使うかを書く。
+category: General
+include_in_prompt: false
+
+# 任意：自己改善ループで計測・管理する場合だけ使うメタデータ。
+# 不要なら以下は削除してよい。
+# skill_improvement:
+#   managed: true
+#   status: active
+#   evidence_handles: []
+#   measurement:
+#     proxy_metric_id: objective_success_rate
+#     success_criterion: ""
+#     window_days: 30
+#   needs_review: false
+#   rationale: ""
+#   review_after: ""
+#   reviewed_at: ""

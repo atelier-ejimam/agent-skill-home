@@ -1,0 +1,1 @@
+{"example-single-file":{"local":"skills/example-single-file/bin/single_file.py","single":true,"upstream":"upstream/example/single_file.py"},"example-skill":{"local":"skills/example-skill","single":false,"upstream":"upstream/example-skill"}}
